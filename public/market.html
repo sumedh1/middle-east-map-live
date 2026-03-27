@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARKET INTELLIGENCE // TERMINAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #020205;
+      --card-bg: rgba(10, 15, 25, 0.8);
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #d4af37;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #e2e8f0;
+    }
+    body { background: var(--bg-base); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+    .header { border-bottom: 2px solid var(--gold); padding-bottom: 15px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 8px; backdrop-filter: blur(10px); }
+    .card-title { font-family: 'JetBrains Mono'; font-size: 0.8rem; text-transform: uppercase; color: #94a3b8; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+    
+    .price-large { font-size: 2.2rem; font-weight: 700; margin: 10px 0; font-family: 'JetBrains Mono'; }
+    .change { font-size: 0.9rem; font-weight: 600; }
+    .up { color: var(--success); } .down { color: var(--danger); }
+    
+    .prediction-box { background: rgba(212, 175, 55, 0.05); border-left: 3px solid var(--gold); padding: 15px; margin-top: 15px; }
+    .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><span style="color:var(--gold)">$</span> ASSET INTELLIGENCE TERMINAL</h1>
+    <div style="text-align: right">
+      <div id="live-clock" style="font-family: 'JetBrains Mono';">27 MAR 2026 // 17:30:00</div>
+      <div class="tag">MARKET STATUS: VOLATILE</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" style="border-top: 3px solid var(--gold);">
+      <div class="card-title">✨ BULLION // XAU-USD (LIVE)</div>
+      <div class="price-large" id="gold-price">$4,411.21</div>
+      <div class="change down">▼ -3.26% ($148.50)</div>
+      <div class="prediction-box">
+        <strong style="color:var(--gold)">30-DAY FORECAST:</strong>
+        <p style="font-size: 0.85rem; margin-top: 5px;">
+          Current trend: **Moderately Bearish**. High US Treasury yields and a strong Dollar are pressuring Gold. 
+          Expect a range-bound move between $4,200 and $4,500 unless geopolitical escalations override macro data.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🇮🇳 INDIAN INDICES // NSE-BSE</div>
+      <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+        <div>
+          <div style="font-size: 0.75rem">NIFTY 50</div>
+          <div class="price-large" style="font-size: 1.5rem">22,819</div>
+          <div class="change down">▼ -2.10%</div>
+        </div>
+        <div>
+          <div style="font-size: 0.75rem">SENSEX</div>
+          <div class="price-large" style="font-size: 1.5rem">73,583</div>
+          <div class="change down">▼ -2.25%</div>
+        </div>
+      </div>
+      <div class="prediction-box">
+        <strong style="color:var(--success)">INDIA OUTLOOK:</strong>
+        <p style="font-size: 0.85rem; margin-top: 5px;">
+          Short-term: **Consolidation**. FII selling is heavy due to the "Risk-Off" global mood. 
+          Target for Dec 2026 remains bullish at 29,150 (Nifty) as domestic earnings recover.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌐 GLOBAL INDICES // NY-LDN-TYO</div>
+      <div class="data-row" style="display:flex; justify-content:space-between; margin-bottom: 10px;">
+        <span>S&P 500 (US)</span><span class="down">6,606 ▼</span>
+      </div>
+      <div class="data-row" style="display:flex; justify-content:space-between; margin-bottom: 10px;">
+        <span>FTSE 100 (UK)</span><span class="down">9,972 ▼</span>
+      </div>
+      <div class="data-row" style="display:flex; justify-content:space-between; margin-bottom: 10px;">
+        <span>NIKKEI 225 (JP)</span><span class="down">38,120 ▼</span>
+      </div>
+      <div class="prediction-box">
+        <strong style="color:var(--danger)">GLOBAL BIAS:</strong>
+        <p style="font-size: 0.85rem; margin-top: 5px;">
+          Global markets are testing the **200-day moving average**. If the S&P 500 closes below 6,619, expect a technical flush. Eyes on US-Iran diplomatic pauses.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update live clock
+    setInterval(() => {
+      document.getElementById('live-clock').innerText = new Date().toLocaleString('en-GB', { timeZone: 'UTC' }).toUpperCase() + ' // UTC';
+    }, 1000);
+
+    // Dynamic price simulation for Gold
+    setInterval(() => {
+      const current = 4411.21;
+      const jitter = (Math.random() - 0.5) * 2;
+      document.getElementById('gold-price').innerText = `$${(current + jitter).toFixed(2)}`;
+    }, 3000);
+  </script>
+</body>
+</html>
